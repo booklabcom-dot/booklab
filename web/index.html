@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Book Lab · La app de reservas, agenda y caja para barberías, hecha por un barbero</title>
-  <meta name="description" content="Reservas online 24/7 sin comisiones, Smart Booking, agenda de cada barbero, caja para iPad, recordatorios, control de no shows, facturación y estadísticas. Prueba 14 días gratis. Hecho por un barbero.">
+  <meta name="description" content="Reservas online 24/7 sin comisiones, Smart Booking, agenda de cada barbero, caja para iPad, recordatorios, control de no shows, facturación y estadísticas. Pruébalo gratis. Hecho por un barbero.">
   <link rel="canonical" href="https://getbooklab.com/web/">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#f2f2f2">
@@ -218,7 +218,7 @@
   </script>
   <script>
     /* Candado: antes del lanzamiento, solo con pase de fundador */
-    var _p = BL.pase(); if (!BL.lanzado() && !_p) location.replace('/');  /* con pase de fundador (o el 00) se entra */
+    /* 13/12/2026: la web ya está abierta para todos en getbooklab.com/web (la portada sigue con la cuenta atrás hasta el 1/1) */
   </script>
 </head>
 <body>
@@ -261,7 +261,7 @@
 
       <div class="portada-fila corta">
         <div class="cta-prueba">
-          <a class="pildora pildora-amarilla pildora-grande" href="https://app.getbooklab.com/empezar">Prueba Book Lab gratis 14 días <i aria-hidden="true"></i></a>
+          <a class="pildora pildora-amarilla pildora-grande" href="https://app.getbooklab.com/empezar" data-prueba="Prueba Book Lab gratis 14 días">Prueba Book Lab gratis hasta el 18 de enero <i aria-hidden="true"></i></a>
           <a class="pildora pildora-borde" href="https://booklab-app-pruebas.booklab-app.workers.dev/demo" target="_blank" rel="noopener">Ver la demo</a>
           <p class="cta-nota">Sin tarjeta · Sin permanencia · Sin comisiones</p>
         </div>
@@ -399,7 +399,7 @@
           </article>
         </div>
         <ul class="chips"><li>Todo incluido</li><li>Sin comisiones</li><li>Sin permanencia</li><li>Soporte por WhatsApp</li></ul>
-        <a class="pildora pildora-amarilla pildora-grande precios-gratis" href="https://app.getbooklab.com/empezar" id="prueba">Prueba Book Lab gratis 14 días <i aria-hidden="true"></i></a>
+        <a class="pildora pildora-amarilla pildora-grande precios-gratis" href="https://app.getbooklab.com/empezar" id="prueba" data-prueba="Prueba Book Lab gratis 14 días">Prueba Book Lab gratis hasta el 18 de enero <i aria-hidden="true"></i></a>
         <p class="precios-o">o, si lo prefieres, habla conmigo:</p>
         <a class="pildora pildora-negra precios-cta" id="precios-cta" href="https://wa.me/34746045607?text=Hola%2C%20quiero%20el%20plan%20mensual%20de%20Book%20Lab%20(18%2C70%20%E2%82%AC%20%2B%20IVA%20al%20mes)" target="_blank" rel="noopener"><span id="precios-cta-txt">Quiero el plan mensual</span> <i aria-hidden="true"></i></a>
         <p class="precios-legal">¿Más de 6 barberos? +3,80 €/mes por cada barbero más. ¿Quieres web propia con tu dominio? Plan PRO: 52,70 €/mes + 130 € de montaje (para fundadoras, 46,30 €/mes y montaje gratis).</p>
@@ -412,7 +412,7 @@
             <img class="g g2" src="../assets/img/final.webp?v=1" alt="" loading="lazy">
           </div>
           <p class="final-t">Tu barbería, trabajando sola. <span class="cursor">Empieza hoy.</span></p>
-          <a class="pildora pildora-amarilla pildora-grande" href="https://app.getbooklab.com/empezar">Prueba Book Lab gratis 14 días <i aria-hidden="true"></i></a>
+          <a class="pildora pildora-amarilla pildora-grande" href="https://app.getbooklab.com/empezar" data-prueba="Prueba Book Lab gratis 14 días">Prueba Book Lab gratis hasta el 18 de enero <i aria-hidden="true"></i></a>
           <a class="pildora pildora-negra pildora-grande" href="#demo">Antes, mira la demo <i aria-hidden="true"></i></a>
           <p class="cta-nota">Sin tarjeta · Sin permanencia · Te pasamos tus clientes</p>
         </div>
@@ -522,6 +522,14 @@
       var alta = p.c ? 'https://app.getbooklab.com/empezar?codigo=' + encodeURIComponent(p.c)
         : 'https://wa.me/34746045607?text=' + encodeURIComponent('Hola Johan, soy el fundador ' + p.n + (p.b ? ' (' + p.b + ')' : '') + ' y quiero darme de alta en Book Lab.');
       document.querySelectorAll('a[href^="https://app.getbooklab.com/empezar"]').forEach(function (a) { a.href = alta; a.firstChild.textContent = 'Date de alta como fundador '; });
+    })();
+  </script>
+  <script>
+    /* Prueba gratis (13/12/2026): quien se da de alta antes del 4/1/2027 tiene gratis hasta el 18 de enero
+       (lo mismo que hace la app, booklab-app/src/lib/prueba.js). Desde el 4/1 los botones vuelven solos a «14 días». */
+    (function () {
+      if (Date.now() + 14 * 864e5 < new Date('2027-01-18T00:00:00+01:00').getTime()) return;
+      document.querySelectorAll('[data-prueba]').forEach(function (a) { a.firstChild.textContent = a.getAttribute('data-prueba') + ' '; });
     })();
   </script>
 </body>

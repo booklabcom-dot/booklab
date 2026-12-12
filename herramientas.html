@@ -50,9 +50,7 @@
     .nav-marca { white-space: nowrap; display: inline-flex; align-items: center; gap: 9px; } .nav-b { width: 30px; height: 30px; border-radius: 8px; }</style>
 <script src="/assets/js/fundadores.js?v=2"></script>
   <script>
-    /* Hasta el lanzamiento (1/1/2027), solo fundadores con pase */
-    (function () { try { var p = JSON.parse(localStorage.getItem('bl-pase')); var ok = p && p.n === '00' && BL_FUNDADORES.codigos.some(function (x) { return x.h === p.h; });
-      if (Date.now() < new Date(BL_FUNDADORES.lanzamiento).getTime() && !ok) location.replace('/'); } catch (e) { location.replace('/'); } })();
+    /* 13/12/2026: abierta para todos (antes, solo con el pase 00 hasta el 1/1) */
   </script>
 </head>
 <body>
@@ -511,7 +509,7 @@
     <section class="final hr-final" aria-label="Pruébalo">
       <div class="final-demo">
         <p class="hr-final-t">¿Te lo imaginas en tu barbería?</p>
-        <a class="pildora pildora-amarilla pildora-grande" href="https://app.getbooklab.com/empezar">Empieza tus 14 días gratis <i aria-hidden="true"></i></a>
+        <a class="pildora pildora-amarilla pildora-grande" href="https://app.getbooklab.com/empezar" data-prueba="Empieza tus 14 días gratis">Pruébalo gratis hasta el 18 de enero <i aria-hidden="true"></i></a>
         <p class="hr-final-nota">Sin tarjeta · Lista en 5 minutos · Sin permanencia</p>
         <p>O antes, tócalo todo en nuestra barbería de demostración, Fade Club Madrid:</p>
         <div class="hr-final-demo">
@@ -527,5 +525,13 @@
     <span>© 2026 Book Lab · Reservas, agenda y caja para barberías</span>
     <nav aria-label="Legal"><a href="legal.html#aviso-legal">Aviso legal</a><a href="legal.html#privacidad">Privacidad</a><a href="legal.html#cookies">Cookies</a></nav>
   </footer>
+  <script>
+    /* Prueba gratis (13/12/2026): quien se da de alta antes del 4/1/2027 tiene gratis hasta el 18 de enero
+       (lo mismo que hace la app, booklab-app/src/lib/prueba.js). Desde el 4/1 los botones vuelven solos a «14 días». */
+    (function () {
+      if (Date.now() + 14 * 864e5 < new Date('2027-01-18T00:00:00+01:00').getTime()) return;
+      document.querySelectorAll('[data-prueba]').forEach(function (a) { a.firstChild.textContent = a.getAttribute('data-prueba') + ' '; });
+    })();
+  </script>
 </body>
 </html>
