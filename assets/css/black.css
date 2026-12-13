@@ -26,34 +26,78 @@
 .black-pantalla { position: relative; width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: #000; }
 .black-pantalla::before { content: ""; position: absolute; top: 8px; left: 50%; z-index: 5; width: 74px; height: 20px; margin-left: -37px; border-radius: 999px; background: #000; }
 
-.mw { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; transition: opacity .5s; font-family: var(--mw-letra); background: var(--mw-fondo); color: var(--mw-texto); }
+.mw { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity .45s; background: var(--f); color: var(--t); font-family: var(--letra); }
 .mw.is-on { opacity: 1; }
-.mw-barra { flex: none; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 34px 12px 8px; background: var(--mw-fondo); font: 600 .66rem/1 var(--letra); color: var(--mw-tenue); }
+.mw-barra { position: absolute; z-index: 4; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 34px 12px 7px; background: var(--f); font: 600 10.5px/1 var(--letra); color: var(--tt); }
 .mw-barra i { width: 7px; height: 8px; border: 1.5px solid currentColor; border-radius: 2px; position: relative; }
 .mw-barra i::before { content: ""; position: absolute; left: 50%; top: -5px; width: 5px; height: 5px; margin-left: -3.5px; border: 1.5px solid currentColor; border-bottom: 0; border-radius: 4px 4px 0 0; }
-.mw-barra b { color: var(--mw-texto); font-weight: 700; }
-.mw-cab { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; }
-.mw-logo { font: var(--mw-logo-peso) .92rem/1 var(--mw-letra); letter-spacing: var(--mw-logo-esp); text-transform: uppercase; }
-.mw-logo small { display: block; margin-top: 2px; font-size: .44rem; letter-spacing: .3em; font-weight: 600; opacity: .7; }
-.mw-cab span { padding: 5px 9px; border-radius: var(--mw-radio); background: var(--mw-acento); color: var(--mw-sobre-acento); font: 700 .58rem/1 var(--letra); }
-.mw-foto { position: relative; flex: 1 1 auto; min-height: 0; margin: 0 8px; border-radius: calc(var(--mw-radio) * 1.4); overflow: hidden; }
-.mw-foto img { width: 100%; height: 100%; object-fit: cover; filter: var(--mw-filtro, none); }
-.mw-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.75)); }
-.mw-titulo { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 1; margin: 0; color: #fff; font: var(--mw-titulo-peso) 1.45rem/.95 var(--mw-letra); letter-spacing: var(--mw-titulo-esp); text-transform: var(--mw-titulo-tt, none); }
-.mw-pie { flex: none; padding: 10px 12px 14px; display: grid; gap: 8px; }
-.mw-resenas { margin: 0; font: 600 .62rem/1 var(--letra); color: var(--mw-tenue); }
-.mw-resenas em { font-style: normal; color: var(--mw-estrella, #f5b301); letter-spacing: .05em; }
-.mw-reservar { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-radius: var(--mw-radio); background: var(--mw-acento); color: var(--mw-sobre-acento); font: 750 .78rem/1 var(--letra); }
-.mw-reservar i { font-style: normal; }
+.mw-barra b { color: var(--t); font-weight: 700; }
+.mw-baja { padding-top: 52px; padding-bottom: 22px; will-change: transform; }
+.mw.is-on .mw-baja { animation: mw-baja 5.2s cubic-bezier(.45,0,.3,1) .5s both; }
+@keyframes mw-baja { 0%, 8% { transform: none; } 92%, 100% { transform: translateY(var(--baja)); } }
+.mw img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:where(.mw) :where(p, h3, ul) { margin: 0; }
+:where(.mw) ul { list-style: none; padding: 0; }
+.mw-tira { overflow: hidden; white-space: nowrap; }
+.mw-tira span { display: inline-block; animation: mw-tira 7s linear infinite; }
+@keyframes mw-tira { to { transform: translateX(-50%); } }
 
-/* Las 3 webs de ejemplo: cada barbería con su estilo */
-.mw-1 { --mw-fondo: #0d0d0d; --mw-texto: #fff; --mw-tenue: #9a9a9a; --mw-acento: #FEE304; --mw-sobre-acento: #111; --mw-radio: 999px; --mw-letra: var(--letra);
-  --mw-logo-peso: 900; --mw-logo-esp: .06em; --mw-titulo-peso: 900; --mw-titulo-esp: -.03em; --mw-titulo-tt: uppercase; }
-.mw-2 { --mw-fondo: #efe7da; --mw-texto: #2b2118; --mw-tenue: #7b6a58; --mw-acento: #8a2b1d; --mw-sobre-acento: #f7efe3; --mw-radio: 4px; --mw-letra: Georgia, "Times New Roman", serif;
-  --mw-logo-peso: 700; --mw-logo-esp: .12em; --mw-titulo-peso: 400; --mw-titulo-esp: -.01em; --mw-filtro: sepia(.35) contrast(1.05); --mw-estrella: #8a2b1d; }
-.mw-3 { --mw-fondo: #fff; --mw-texto: #111; --mw-tenue: #8a8a8a; --mw-acento: #111; --mw-sobre-acento: #fff; --mw-radio: 14px; --mw-letra: var(--letra);
-  --mw-logo-peso: 500; --mw-logo-esp: .32em; --mw-titulo-peso: 300; --mw-titulo-esp: -.04em; --mw-filtro: grayscale(1); }
-.mw-3 .mw-titulo { font-stretch: 80%; }
+/* 1 · NORTE — negro, naranja fuego, letra estrecha enorme */
+.w1 { --f: #0b0b0b; --t: #fff; --tt: #8a8a8a; --a: #ff5a1f; --baja: -300px; }
+.w1-nav { display: flex; justify-content: space-between; align-items: center; padding: 6px 14px 10px; }
+.w1-logo { font: 900 19px/1 var(--letra); font-stretch: 125%; letter-spacing: -.04em; }
+.w1-logo sup { font-size: 8px; color: var(--a); }
+.w1-menu { width: 20px; height: 9px; border-top: 2px solid #fff; border-bottom: 2px solid #fff; }
+.w1-hero { position: relative; height: 330px; margin: 0 8px; border-radius: 4px; overflow: hidden; }
+.w1-hero img { filter: grayscale(1) contrast(1.2) brightness(.8); }
+.w1-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.85)); }
+.w1-hero h3 { position: absolute; z-index: 1; left: 12px; bottom: 10px; font: 900 50px/.8 var(--letra); font-stretch: 62%; letter-spacing: -.01em; text-transform: uppercase; }
+.w1-hero h3 em { font-style: normal; color: var(--a); }
+.w1-sello { position: absolute; z-index: 2; top: 12px; right: 12px; width: 74px; height: 74px; animation: w1-gira 9s linear infinite; }
+.w1-sello text { font: 800 10.5px var(--letra); letter-spacing: .14em; fill: #fff; }
+@keyframes w1-gira { to { transform: rotate(360deg); } }
+.w1-sello-centro { position: absolute; z-index: 2; top: 41px; right: 41px; width: 20px; height: 20px; margin: -2px -2px 0 0; border-radius: 50%; background: var(--a); }
+.w1 .mw-tira { margin: 10px 0; padding: 8px 0; background: var(--a); color: #0b0b0b; font: 900 13px/1 var(--letra); font-stretch: 75%; letter-spacing: .04em; text-transform: uppercase; transform: rotate(-2deg) scale(1.05); }
+.w1-serv { padding: 8px 14px 0; }
+.w1-serv p { font: 700 9px/1 var(--letra); letter-spacing: .3em; color: var(--tt); margin-bottom: 6px; }
+.w1-serv li { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #262626; font: 800 15px/1 var(--letra); font-stretch: 80%; text-transform: uppercase; }
+.w1-serv li b { color: var(--a); }
+.w1-btn { margin: 14px 14px 0; padding: 14px; border-radius: 2px; background: #fff; color: #0b0b0b; font: 900 13px/1 var(--letra); letter-spacing: .08em; text-align: center; text-transform: uppercase; }
+
+/* 2 · EL CAPO — crema y granate, serif, arco */
+.w2 { --f: #f1e9dc; --t: #2a1d14; --tt: #8a7560; --a: #7d1f16; --baja: -270px; font-family: Georgia, "Times New Roman", serif; }
+.w2-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 6px 14px 12px; font: 600 8px/1 var(--letra); letter-spacing: .2em; color: var(--tt); }
+.w2-nav span:last-child { text-align: right; }
+.w2-logo { text-align: center; font: italic 400 25px/1 Georgia, serif; color: var(--a); letter-spacing: -.02em; }
+.w2-logo small { display: block; margin-top: 3px; font: 600 6.5px/1 var(--letra); font-style: normal; letter-spacing: .35em; color: var(--tt); }
+.w2-arco { position: relative; height: 250px; margin: 0 26px; border-radius: 999px 999px 6px 6px; overflow: hidden; border: 5px solid #fff; box-shadow: 0 0 0 1px #d8cbb6; }
+.w2-arco img { filter: sepia(.45) contrast(1.05) brightness(.92); }
+.w2-est { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 5px 10px; border-radius: 999px; background: var(--f); color: var(--a); font: 600 7.5px/1 var(--letra); letter-spacing: .25em; white-space: nowrap; }
+.w2 h3 { margin: 16px 18px 4px; font: italic 400 29px/1.02 Georgia, serif; text-align: center; letter-spacing: -.02em; }
+.w2-sub { text-align: center; font: 600 7.5px/1 var(--letra); letter-spacing: .28em; color: var(--tt); text-transform: uppercase; }
+.w2-carta { margin: 16px 18px 0; padding: 12px 14px; border: 1px solid #d8cbb6; outline: 1px solid #d8cbb6; outline-offset: 3px; }
+.w2-carta li { display: flex; align-items: baseline; gap: 6px; padding: 5px 0; font-size: 13px; }
+.w2-carta li::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted #b9a68c; }
+.w2-carta li b { order: 2; font-weight: 400; color: var(--a); }
+.w2-btn { margin: 16px 18px 0; padding: 13px; background: var(--a); color: #f7efe3; font: 600 10px/1 var(--letra); letter-spacing: .25em; text-align: center; text-transform: uppercase; }
+
+/* 3 · DRIP — urbano, verde ácido, rejilla de cortes */
+.w3 { --f: #121212; --t: #f4f4f4; --tt: #7c7c7c; --a: #c8ff2e; --baja: -330px; }
+.w3-nav { display: flex; justify-content: space-between; align-items: center; padding: 6px 14px 8px; }
+.w3-logo { font: italic 900 22px/1 var(--letra); font-stretch: 125%; letter-spacing: -.06em; }
+.w3-logo span { color: var(--a); }
+.w3-nav b { padding: 6px 10px; border-radius: 999px; background: var(--a); color: #121212; font: 900 9px/1 var(--letra); letter-spacing: .06em; }
+.w3 h3 { position: relative; padding: 6px 14px 10px; font: 900 44px/.84 var(--letra); font-stretch: 62%; text-transform: uppercase; }
+.w3 h3 > span:not(.w3-pegatina) { -webkit-text-stroke: 1.2px var(--t); color: transparent; }
+.w3-pegatina { position: absolute; right: 14px; top: 10px; padding: 7px 9px; border-radius: 8px; background: #fff; color: #121212; font: 800 10px/1.1 var(--letra); text-align: center; transform: rotate(8deg); box-shadow: 3px 3px 0 var(--a); }
+.w3-pegatina em { display: block; font-style: normal; color: #f5b301; font-size: 9px; letter-spacing: .05em; }
+.w3-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 0 8px; }
+.w3-grid figure { position: relative; margin: 0; height: 128px; border-radius: 12px; overflow: hidden; }
+.w3-grid figcaption { position: absolute; left: 6px; bottom: 6px; padding: 4px 7px; border-radius: 999px; background: rgba(18,18,18,.75); font: 800 8.5px/1 var(--letra); letter-spacing: .04em; text-transform: uppercase; }
+.w3-grid img { filter: grayscale(.2) contrast(1.1); }
+.w3 .mw-tira { margin: 12px 0 0; padding: 9px 0; border-block: 1px solid #2b2b2b; font: 900 16px/1 var(--letra); font-stretch: 62%; letter-spacing: .02em; text-transform: uppercase; }
+.w3 .mw-tira i { font-style: normal; color: var(--a); }
+.w3-btn { margin: 12px 14px 0; padding: 14px; border-radius: 999px; background: var(--a); color: #121212; font: 900 13px/1 var(--letra); text-align: center; text-transform: uppercase; letter-spacing: .04em; }
 
 /* Glitch al cambiar de web */
 .black-pantalla.is-glitch { animation: black-glitch .34s steps(1) both; }
@@ -107,6 +151,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .black-ante::before { animation: none; }
-  .mw { transition: none; }
+  .mw { transition: none; } .mw-baja, .mw-tira span, .w1-sello { animation: none !important; }
   .black-pantalla.is-glitch { animation: none; }
 }
