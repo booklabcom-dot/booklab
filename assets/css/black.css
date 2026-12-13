@@ -54,6 +54,103 @@
 .w1-fijo { position: absolute; z-index: 3; left: 12px; right: 12px; bottom: 16px; display: flex; justify-content: space-between; align-items: center; padding: 13px 15px; border-radius: 14px; background: #f4f1ec; color: #080808; font: 800 11px/1 var(--letra); letter-spacing: .1em; text-transform: uppercase; }
 .w1-fijo span:last-child { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--a); color: #fff; }
 
+
+/* «Así queda por dentro»: 3 capturas de Santos en móviles pequeños */
+.black-dentro { margin: 34px -20px 0; }
+.black-dentro-t { margin: 0 20px 14px; font: 650 .78rem/1 var(--letra); letter-spacing: .22em; text-transform: uppercase; color: #cfcfcf; display: flex; align-items: center; gap: 10px; }
+.black-dentro-t::before { content: ""; width: 9px; height: 9px; background: #FEE304; }
+.black-capturas { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 16px; scrollbar-width: none; list-style: none; margin: 0; }
+.black-capturas::-webkit-scrollbar { display: none; }
+.black-capturas > li { flex: none; scroll-snap-align: center; text-align: center; }
+.cap-movil { width: 214px; height: 438px; padding: 7px; border-radius: 34px; background: #1b1b1b; box-shadow: 0 0 0 1px #333, 0 20px 50px rgba(0,0,0,.55); }
+.cap-pantalla { position: relative; width: 200px; height: 424px; border-radius: 27px; overflow: hidden; background: #080808; }
+.cap-pantalla::before { content: ""; position: absolute; top: 7px; left: 50%; z-index: 5; width: 58px; height: 16px; margin-left: -29px; border-radius: 999px; background: #000; }
+.cap-zoom { width: 262px; height: 555px; padding-top: 30px; transform: scale(.7634); transform-origin: 0 0; }
+.black-capturas > li > p.cap-pie { margin: 12px 0 0; font: 700 .95rem/1.2 var(--letra); color: #fff; }
+.black-capturas > li > p.cap-pie span { display: block; margin-top: 3px; font-weight: 500; font-size: .82rem; color: #9a9a9a; }
+@media (min-width: 760px) {
+  .black-intro { grid-row: 1; } .black-lista { grid-row: 2; } .black-cierre { grid-row: 3; }
+  .black-dentro { grid-column: 1 / -1; grid-row: 4; margin: 56px 0 0; }
+  .black-dentro-t { margin-left: 0; }
+  .black-capturas { justify-content: space-between; overflow: visible; padding: 4px 0 0; }
+}
+@media (min-width: 1100px) { .black-capturas { justify-content: center; gap: 48px; } }
+
+/* La web de Santos por dentro (dentro de las capturas) */
+:where(.sx) :where(p, h3, ul) { margin: 0; }
+:where(.sx) ul { list-style: none; padding: 0; }
+.sx { color: #f4f1ec; font-family: var(--letra); text-align: left; }
+.sx-tira { overflow: hidden; white-space: nowrap; }
+.sx-tira span { display: inline-block; animation: sx-tira 7s linear infinite; }
+@keyframes sx-tira { to { transform: translateX(-50%); } }
+.sx { --f: #080808; --t: #f4f1ec; --tt: #8a8480; --a: #e3121d; --g: "Gotica", serif; }
+.sx-nav { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px 10px; }
+.sx-marca { display: flex; align-items: center; gap: 6px; font: 400 21px/1 var(--g); }
+.sx-marca i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--a); color: #fff; font: 400 15px/1 var(--g); font-style: normal; }
+.sx-abierto { display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 999px; background: #151515; font: 700 7.5px/1 var(--letra); letter-spacing: .08em; color: #cfcfcf; }
+.sx-abierto::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #2bd96b; box-shadow: 0 0 0 0 rgba(43,217,107,.7); animation: sx-pulso 1.6s infinite; }
+@keyframes sx-pulso { 70% { box-shadow: 0 0 0 6px rgba(43,217,107,0); } 100% { box-shadow: 0 0 0 0 rgba(43,217,107,0); } }
+/* Portada */
+.sx-hero { position: relative; height: 360px; overflow: hidden; }
+.sx-hero img { object-position: 40% 15%; animation: sx-zoom 13s ease-out infinite alternate; }
+@keyframes sx-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+.sx-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,8,.1) 30%, rgba(8,8,8,.55) 62%, #080808 100%); }
+.sx-titulo { position: absolute; z-index: 1; left: 0; right: 0; bottom: 40px; text-align: center; font: 400 96px/.78 var(--g); color: var(--t); text-shadow: 0 6px 30px rgba(0,0,0,.6); }
+.sx-lema { position: absolute; z-index: 1; left: 0; right: 0; bottom: 18px; text-align: center; font: 700 7.5px/1 var(--letra); letter-spacing: .38em; color: #d7d2cc; }
+.sx-google { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 10px 12px 0; padding: 9px 10px; border-radius: 12px; background: #fff; color: #111; font: 600 10px/1 var(--letra); }
+.sx-google svg { width: 14px; height: 14px; flex: none; }
+.sx-google b { font: 800 13px/1 var(--letra); }
+.sx-estrellas { position: relative; color: #fbbc04; letter-spacing: .05em; font-size: 11px; overflow: hidden; }
+.sx-estrellas::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.9) 50%, transparent 70%); transform: translateX(-120%); animation: sx-brillo 2.4s ease-in-out infinite; }
+@keyframes sx-brillo { 60%, 100% { transform: translateX(120%); } }
+/* Cinta */
+.sx .sx-tira { margin: 14px 0 0; padding: 9px 0; background: var(--a); color: #fff; font: 900 13px/1 var(--letra); font-stretch: 70%; letter-spacing: .06em; text-transform: uppercase; transform: rotate(-3deg) scale(1.06); }
+.sx .sx-tira i { font: 400 15px/1 var(--g); font-style: normal; margin: 0 6px; }
+/* Frase */
+.sx-frase { padding: 28px 14px 6px; font: 800 27px/.95 var(--letra); letter-spacing: -.045em; }
+.sx-frase em { font: 400 40px/.8 var(--g); color: var(--a); font-style: normal; letter-spacing: 0; }
+.sx-cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 12px 12px 0; }
+.sx-cifras p { padding: 10px 6px; border: 1px solid #222; border-radius: 10px; text-align: center; font: 600 7px/1.2 var(--letra); letter-spacing: .1em; color: var(--tt); text-transform: uppercase; }
+.sx-cifras b { display: block; margin-bottom: 4px; font: 400 26px/1 var(--g); color: var(--t); letter-spacing: 0; }
+/* Servicios */
+.sx-h { display: flex; justify-content: space-between; align-items: baseline; padding: 26px 14px 8px; font: 400 34px/1 var(--g); }
+.sx-h small { font: 700 7.5px/1 var(--letra); letter-spacing: .25em; color: var(--tt); }
+.sx-serv { margin: 0 12px; display: grid; gap: 6px; }
+.sx-serv li { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 12px; border-radius: 12px; background: #141414; font: 700 12.5px/1.15 var(--letra); }
+.sx-serv li small { display: block; margin-top: 3px; font: 500 8.5px/1 var(--letra); color: var(--tt); }
+.sx-serv li b { font: 800 15px/1 var(--letra); }
+.sx-serv li.top { background: linear-gradient(120deg, #2a0a0c, #141414 70%); box-shadow: inset 0 0 0 1px rgba(227,18,29,.55); }
+.sx-serv li.top::before { content: "★ LO MÁS PEDIDO"; position: absolute; top: -6px; left: 10px; padding: 3px 6px; border-radius: 4px; background: var(--a); color: #fff; font: 800 6.5px/1 var(--letra); letter-spacing: .1em; }
+/* Reseñas que pasan solas */
+.sx-res { overflow: hidden; padding: 2px 0 4px; }
+.sx-res ul { display: flex; gap: 8px; width: max-content; animation: sx-res 16s linear infinite; }
+@keyframes sx-res { to { transform: translateX(calc(-50% - 4px)); } }
+.sx-res li { width: 170px; padding: 11px; border-radius: 12px; background: #f4f1ec; color: #111; font: 500 9.5px/1.35 var(--letra); }
+.sx-res-cab { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; }
+.sx-res-cab i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c, #e3121d); color: #fff; font: 800 10px/1 var(--letra); font-style: normal; }
+.sx-res-cab b { display: block; font: 800 10px/1.1 var(--letra); }
+.sx-res-cab span { color: #fbbc04; font-size: 9px; letter-spacing: .04em; }
+.sx-res-cab small { margin-left: auto; color: #8a8a8a; font-size: 7.5px; }
+/* Equipo */
+.sx-equipo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 12px; }
+.sx-equipo li { text-align: center; font: 700 10px/1.1 var(--letra); }
+.sx-equipo li i { display: grid; place-items: center; aspect-ratio: 1; margin-bottom: 6px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #2b2b2b, #0f0f0f); box-shadow: inset 0 0 0 1.5px var(--a); color: var(--t); font: 400 36px/1 var(--g); font-style: normal; }
+.sx-equipo li small { display: block; margin-top: 2px; font: 500 8px/1 var(--letra); color: var(--tt); }
+/* Horario */
+.sx-horario { margin: 0 12px; padding: 4px 12px; border-radius: 12px; background: #141414; }
+.sx-horario li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #222; font: 600 10.5px/1 var(--letra); color: #cfcfcf; }
+.sx-horario li:last-child { border: 0; }
+.sx-horario li.hoy { color: #fff; } .sx-horario li.hoy span::after { content: " · HOY"; color: #2bd96b; font-size: 8px; letter-spacing: .1em; }
+/* Final */
+.sx-final { position: relative; margin: 26px 0 0; padding: 26px 14px 70px; background: var(--a); text-align: center; overflow: hidden; }
+.sx-final p { font: 400 56px/.85 var(--g); color: #fff; }
+.sx-final small { display: block; margin-top: 8px; font: 700 8px/1 var(--letra); letter-spacing: .3em; color: rgba(255,255,255,.85); }
+/* Botón fijo abajo */
+.sx-fijo { position: absolute; z-index: 5; left: 10px; right: 10px; bottom: 12px; display: flex; justify-content: space-between; align-items: center; padding: 13px 15px; border-radius: 14px; background: #f4f1ec; color: #080808; font: 800 11px/1 var(--letra); letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 10px 24px rgba(0,0,0,.5); }
+.sx-fijo span:last-child { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--a); color: #fff; animation: sx-flecha 1.4s ease-in-out infinite; }
+@keyframes sx-flecha { 50% { transform: translateX(3px); } }
+
+
 /* Glitch al cambiar de web */
 .black-pantalla.is-glitch { animation: black-glitch .34s steps(1) both; }
 @keyframes black-glitch {
@@ -106,6 +203,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .black-ante::before { animation: none; }
-  .mw { transition: none; } .mw-portada img { animation: none !important; }
+  .mw { transition: none; } .mw-portada img, .sx * { animation: none !important; }
   .black-pantalla.is-glitch { animation: none; }
 }
