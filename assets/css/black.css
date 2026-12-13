@@ -53,9 +53,8 @@
 .w1-logo { text-align: center; padding: 8px 0 2px; font: 700 66px/.9 "Gotica", serif; color: var(--t); text-shadow: 3px 3px 0 var(--a); }
 .w1-sub { display: flex; align-items: center; justify-content: center; gap: 8px; font: 700 7.5px/1 var(--letra); letter-spacing: .42em; color: var(--tt); }
 .w1-sub::before, .w1-sub::after { content: ""; width: 26px; height: 1px; background: var(--a); }
-.w1-foto { position: relative; height: 240px; margin: 14px 14px 0; padding: 4px; border: 1px solid #3a3530; outline: 1px solid #3a3530; outline-offset: 3px; }
-.w1-foto img { filter: grayscale(1) contrast(1.35) brightness(.85); }
-.w1-foto::after { content: ""; position: absolute; inset: 4px; background: linear-gradient(180deg, rgba(195,20,30,0) 40%, rgba(195,20,30,.45)); mix-blend-mode: multiply; }
+.w1-foto { position: relative; height: 290px; margin: 14px 14px 0; padding: 4px; border: 1px solid #3a3530; outline: 1px solid #3a3530; outline-offset: 3px; }
+.w1-foto img { object-position: 40% 20%; }
 .w1-cruz { position: absolute; z-index: 1; top: -9px; left: 50%; transform: translateX(-50%); padding: 0 8px; background: var(--f); color: var(--a); font: 700 16px/1 "Gotica", serif; }
 .w1-frase { margin: 16px 0 4px; text-align: center; font: 700 34px/.95 "Gotica", serif; color: var(--a); }
 .w1-frase2 { text-align: center; font: 600 8px/1 var(--letra); letter-spacing: .32em; color: var(--tt); text-transform: uppercase; }
