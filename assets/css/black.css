@@ -58,7 +58,7 @@
 /* 2 · VRTX */
 .w2 { --f: #111315; --iris: linear-gradient(100deg, #7b5cff, #00d2ff 30%, #7dffb2 50%, #ffd23f 70%, #ff4fa3); }
 .cromo { background: linear-gradient(180deg, #ffffff 0%, #c9ced4 38%, #5d646c 50%, #e7eaee 62%, #9aa1a9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.w2 .mw-portada img { filter: grayscale(1) contrast(1.2) brightness(.9); }
+.w2 .mw-portada img { object-position: 88% 30%; }
 .w2-visor { position: absolute; z-index: 1; left: -10%; right: -10%; top: 30%; height: 40px; background: var(--iris); mix-blend-mode: color; opacity: .9; transform: skewY(-8deg); }
 .w2-visor + .w2-visor { top: calc(30% + 40px); height: 3px; mix-blend-mode: screen; opacity: .8; }
 .w2-titulo { font: 400 58px/1 "Michroma", sans-serif; letter-spacing: .06em; transform: skewX(-12deg); }
