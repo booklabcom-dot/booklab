@@ -1,4 +1,4 @@
-/* Book Lab BLACK (maqueta 13/12): web propia a medida + todo Book Lab.
+/* Book Lab PRO (maqueta 13/12): web propia a medida + todo Book Lab.
    Va después de Precios. Fondo con foto oscura, un móvil que va cambiando de web (3 estilos) y la lista de lo que incluye. */
 
 .black { position: relative; margin-top: 56px; padding: 34px 20px 30px; border-radius: var(--radio, 22px); background: #0a0a0a; color: #fff; overflow: hidden; isolation: isolate; }
