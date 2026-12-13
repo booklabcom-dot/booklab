@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="../assets/css/glitch.css?v=17">
   <script>document.documentElement.classList.add('gl-js');</script>
   <link rel="stylesheet" href="../assets/css/carrusel-ui.css?v=8">
-  <link rel="stylesheet" href="../assets/css/black.css?v=11">
+  <link rel="stylesheet" href="../assets/css/black.css?v=12">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -422,12 +422,6 @@
                 <div class="mw-texto"><p class="w1-titulo">Santos</p><p class="w1-lema">BARBER SHOP · VALENCIA</p></div>
                 <p class="w1-fijo"><span>Reservar cita</span><span>→</span></p>
               </div>
-              <div class="mw w2">
-                <p class="mw-barra"><i></i><b>vrtx.barber</b></p>
-                <div class="mw-portada"><img src="../assets/img/pro-vrtx.webp?v=1" alt=""></div>
-                <div class="mw-texto"><p class="w2-titulo cromo">VRTX</p><p class="w2-lema">PRECISION GROOMING</p></div>
-                <p class="w2-fijo">RESERVAR ▸</p>
-              </div>
             </div>
           </div>
         </div>
@@ -576,25 +570,6 @@
     (function () {
       if (Date.now() + 14 * 864e5 < new Date('2027-01-18T00:00:00+01:00').getTime()) return;
       document.querySelectorAll('[data-prueba]').forEach(function (a) { a.firstChild.textContent = a.getAttribute('data-prueba') + ' '; });
-    })();
-  </script>
-  <script>
-    /* Book Lab PRO: el móvil va cambiando de web con un glitch cada 5 s */
-    (function () {
-      var p = document.getElementById('black-pantalla'); if (!p) return;
-      var webs = p.querySelectorAll('.mw'), i = 0;
-      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      function siguiente() {
-        var dur = 5000;
-        setTimeout(function () {
-          if (!document.hidden) {
-            webs[i].classList.remove('is-on'); i = (i + 1) % webs.length; webs[i].classList.add('is-on');
-            p.classList.remove('is-glitch'); void p.offsetWidth; p.classList.add('is-glitch');
-          }
-          siguiente();
-        }, dur);
-      }
-      siguiente();
     })();
   </script>
 </body>
