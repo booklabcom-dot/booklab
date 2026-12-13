@@ -1,4 +1,4 @@
-@font-face { font-family: "Gotica"; src: url("../fonts/unifraktur-cook.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Gotica"; src: url("../fonts/jacquard-24.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Michroma"; src: url("../fonts/michroma.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
 @font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-300i.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
@@ -46,23 +46,22 @@
 .mw-tira span { display: inline-block; animation: mw-tira 7s linear infinite; }
 @keyframes mw-tira { to { transform: translateX(-50%); } }
 
-/* 1 · SANTOS — gótica, tatuaje, negro y rojo sangre */
-.w1 { --f: #0a0a0a; --t: #f2ede4; --tt: #7d7468; --a: #c3141e; }
-.w1-nav { display: flex; justify-content: space-between; align-items: center; padding: 6px 14px 4px; font: 700 8px/1 var(--letra); letter-spacing: .3em; color: var(--tt); }
-.w1-nav b { color: var(--a); font-weight: 800; }
-.w1-logo { text-align: center; padding: 8px 0 2px; font: 700 66px/.9 "Gotica", serif; color: var(--t); text-shadow: 3px 3px 0 var(--a); }
-.w1-sub { display: flex; align-items: center; justify-content: center; gap: 8px; font: 700 7.5px/1 var(--letra); letter-spacing: .42em; color: var(--tt); }
-.w1-sub::before, .w1-sub::after { content: ""; width: 26px; height: 1px; background: var(--a); }
-.w1-foto { position: relative; height: 290px; margin: 14px 14px 0; padding: 4px; border: 1px solid #3a3530; outline: 1px solid #3a3530; outline-offset: 3px; }
-.w1-foto img { object-position: 40% 20%; }
-.w1-cruz { position: absolute; z-index: 1; top: -9px; left: 50%; transform: translateX(-50%); padding: 0 8px; background: var(--f); color: var(--a); font: 700 16px/1 "Gotica", serif; }
-.w1-frase { margin: 16px 0 4px; text-align: center; font: 700 34px/.95 "Gotica", serif; color: var(--a); }
-.w1-frase2 { text-align: center; font: 600 8px/1 var(--letra); letter-spacing: .32em; color: var(--tt); text-transform: uppercase; }
-.w1-serv { margin: 14px 16px 0; }
-.w1-serv li { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid #262220; font: 700 11px/1 var(--letra); letter-spacing: .16em; text-transform: uppercase; }
-.w1-serv li span { font: 700 17px/1 "Gotica", serif; letter-spacing: 0; text-transform: none; color: var(--t); }
-.w1-serv li b { color: var(--a); font-weight: 800; letter-spacing: .05em; }
-.w1-btn { margin: 16px 16px 0; padding: 11px; background: var(--a); color: #fff; font: 700 22px/1 "Gotica", serif; text-align: center; box-shadow: 4px 4px 0 #f2ede4; }
+/* 1 · SANTOS — título en gótica pixelada, el resto moderno; negro y rojo */
+.w1 { --f: #090909; --t: #f4f1ec; --tt: #7a7470; --a: #e0141f; }
+.w1-nav { display: flex; justify-content: space-between; align-items: center; padding: 6px 14px 10px; font: 700 8px/1 var(--letra); letter-spacing: .28em; color: var(--tt); }
+.w1-nav b { color: var(--t); font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+.w1-nav b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--a); }
+.w1-foto { position: relative; height: 330px; }
+.w1-foto img { object-position: 40% 18%; }
+.w1-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,9,9,0) 45%, rgba(9,9,9,.6) 72%, #090909 100%); }
+.w1-logo { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 6px; font: 400 82px/.8 "Gotica", serif; color: var(--t); letter-spacing: -.01em; }
+.w1-sub { display: flex; justify-content: space-between; padding: 10px 14px 0; font: 700 7.5px/1 var(--letra); letter-spacing: .3em; color: var(--tt); }
+.w1-sub span { white-space: nowrap; } .w1-sub span:last-child { color: var(--a); }
+.w1-serv { margin: 16px 14px 0; border-top: 1px solid #222; }
+.w1-serv li { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0; border-bottom: 1px solid #222; font: 650 13px/1 var(--letra); letter-spacing: -.01em; }
+.w1-serv li span i { margin-left: 6px; font: 600 8px/1 var(--letra); font-style: normal; letter-spacing: .12em; color: var(--tt); }
+.w1-serv li b { color: var(--t); font-weight: 800; }
+.w1-btn { display: flex; justify-content: space-between; margin: 16px 14px 0; padding: 15px 16px; background: var(--a); color: #fff; font: 800 11px/1 var(--letra); letter-spacing: .14em; text-transform: uppercase; }
 
 /* 2 · VRTX — deportivo futurista, cromado y tornasol */
 .w2 { --f: #111315; --t: #e9ecef; --tt: #6f777f; --iris: linear-gradient(100deg, #7b5cff, #00d2ff 30%, #7dffb2 50%, #ffd23f 70%, #ff4fa3); background: radial-gradient(120% 60% at 50% 0%, #2a2f35, #111315 60%); }
