@@ -66,8 +66,6 @@
 .cap-pantalla { position: relative; width: 200px; height: 424px; border-radius: 27px; overflow: hidden; background: #080808; }
 .cap-pantalla::before { content: ""; position: absolute; top: 7px; left: 50%; z-index: 5; width: 58px; height: 16px; margin-left: -29px; border-radius: 999px; background: #000; }
 .cap-zoom { width: 262px; height: 555px; padding-top: 30px; transform: scale(.7634); transform-origin: 0 0; }
-.black-capturas > li > p.cap-pie { margin: 12px 0 0; font: 700 .95rem/1.2 var(--letra); color: #fff; }
-.black-capturas > li > p.cap-pie span { display: block; margin-top: 3px; font-weight: 500; font-size: .82rem; color: #9a9a9a; }
 @media (min-width: 760px) {
   .black-intro { grid-row: 1; } .black-lista { grid-row: 2; } .black-cierre { grid-row: 3; }
   .black-dentro { grid-column: 1 / -1; grid-row: 4; margin: 56px 0 0; }
@@ -75,6 +73,9 @@
   .black-capturas { justify-content: space-between; overflow: visible; padding: 4px 0 0; }
 }
 @media (min-width: 1100px) { .black-capturas { justify-content: center; gap: 48px; } }
+
+.black-dentro-nota { margin: 6px 20px 0; color: #9a9a9a; font-size: .85rem; line-height: 1.45; }
+@media (min-width: 760px) { .black-dentro-nota { margin: 18px 0 0; text-align: center; } }
 
 /* La web de Santos por dentro (dentro de las capturas) */
 :where(.sx) :where(p, h3, ul) { margin: 0; }
