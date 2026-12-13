@@ -1,3 +1,7 @@
+@font-face { font-family: "Gotica"; src: url("../fonts/unifraktur-cook.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Michroma"; src: url("../fonts/michroma.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant"; src: url("../fonts/cormorant-300i.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
 /* Book Lab PRO (maqueta 13/12): web propia a medida + todo Book Lab.
    Va después de Precios. Fondo con foto oscura, un móvil que va cambiando de web (3 estilos) y la lista de lo que incluye. */
 
@@ -42,62 +46,60 @@
 .mw-tira span { display: inline-block; animation: mw-tira 7s linear infinite; }
 @keyframes mw-tira { to { transform: translateX(-50%); } }
 
-/* 1 · NORTE — negro, naranja fuego, letra estrecha enorme */
-.w1 { --f: #0b0b0b; --t: #fff; --tt: #8a8a8a; --a: #ff5a1f; --baja: -300px; }
-.w1-nav { display: flex; justify-content: space-between; align-items: center; padding: 6px 14px 10px; }
-.w1-logo { font: 900 19px/1 var(--letra); font-stretch: 125%; letter-spacing: -.04em; }
-.w1-logo sup { font-size: 8px; color: var(--a); }
-.w1-menu { width: 20px; height: 9px; border-top: 2px solid #fff; border-bottom: 2px solid #fff; }
-.w1-hero { position: relative; height: 330px; margin: 0 8px; border-radius: 4px; overflow: hidden; }
-.w1-hero img { filter: grayscale(1) contrast(1.2) brightness(.8); }
-.w1-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.85)); }
-.w1-hero h3 { position: absolute; z-index: 1; left: 12px; bottom: 10px; font: 900 50px/.8 var(--letra); font-stretch: 62%; letter-spacing: -.01em; text-transform: uppercase; }
-.w1-hero h3 em { font-style: normal; color: var(--a); }
-.w1-sello { position: absolute; z-index: 2; top: 12px; right: 12px; width: 74px; height: 74px; animation: w1-gira 9s linear infinite; }
-.w1-sello text { font: 800 10.5px var(--letra); letter-spacing: .14em; fill: #fff; }
-@keyframes w1-gira { to { transform: rotate(360deg); } }
-.w1-sello-centro { position: absolute; z-index: 2; top: 41px; right: 41px; width: 20px; height: 20px; margin: -2px -2px 0 0; border-radius: 50%; background: var(--a); }
-.w1 .mw-tira { margin: 10px 0; padding: 8px 0; background: var(--a); color: #0b0b0b; font: 900 13px/1 var(--letra); font-stretch: 75%; letter-spacing: .04em; text-transform: uppercase; transform: rotate(-2deg) scale(1.05); }
-.w1-serv { padding: 8px 14px 0; }
-.w1-serv p { font: 700 9px/1 var(--letra); letter-spacing: .3em; color: var(--tt); margin-bottom: 6px; }
-.w1-serv li { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #262626; font: 800 15px/1 var(--letra); font-stretch: 80%; text-transform: uppercase; }
-.w1-serv li b { color: var(--a); }
-.w1-btn { margin: 14px 14px 0; padding: 14px; border-radius: 2px; background: #fff; color: #0b0b0b; font: 900 13px/1 var(--letra); letter-spacing: .08em; text-align: center; text-transform: uppercase; }
+/* 1 · SANTOS — gótica, tatuaje, negro y rojo sangre */
+.w1 { --f: #0a0a0a; --t: #f2ede4; --tt: #7d7468; --a: #c3141e; }
+.w1-nav { display: flex; justify-content: space-between; align-items: center; padding: 6px 14px 4px; font: 700 8px/1 var(--letra); letter-spacing: .3em; color: var(--tt); }
+.w1-nav b { color: var(--a); font-weight: 800; }
+.w1-logo { text-align: center; padding: 8px 0 2px; font: 700 66px/.9 "Gotica", serif; color: var(--t); text-shadow: 3px 3px 0 var(--a); }
+.w1-sub { display: flex; align-items: center; justify-content: center; gap: 8px; font: 700 7.5px/1 var(--letra); letter-spacing: .42em; color: var(--tt); }
+.w1-sub::before, .w1-sub::after { content: ""; width: 26px; height: 1px; background: var(--a); }
+.w1-foto { position: relative; height: 240px; margin: 14px 14px 0; padding: 4px; border: 1px solid #3a3530; outline: 1px solid #3a3530; outline-offset: 3px; }
+.w1-foto img { filter: grayscale(1) contrast(1.35) brightness(.85); }
+.w1-foto::after { content: ""; position: absolute; inset: 4px; background: linear-gradient(180deg, rgba(195,20,30,0) 40%, rgba(195,20,30,.45)); mix-blend-mode: multiply; }
+.w1-cruz { position: absolute; z-index: 1; top: -9px; left: 50%; transform: translateX(-50%); padding: 0 8px; background: var(--f); color: var(--a); font: 700 16px/1 "Gotica", serif; }
+.w1-frase { margin: 16px 0 4px; text-align: center; font: 700 34px/.95 "Gotica", serif; color: var(--a); }
+.w1-frase2 { text-align: center; font: 600 8px/1 var(--letra); letter-spacing: .32em; color: var(--tt); text-transform: uppercase; }
+.w1-serv { margin: 14px 16px 0; }
+.w1-serv li { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid #262220; font: 700 11px/1 var(--letra); letter-spacing: .16em; text-transform: uppercase; }
+.w1-serv li span { font: 700 17px/1 "Gotica", serif; letter-spacing: 0; text-transform: none; color: var(--t); }
+.w1-serv li b { color: var(--a); font-weight: 800; letter-spacing: .05em; }
+.w1-btn { margin: 16px 16px 0; padding: 11px; background: var(--a); color: #fff; font: 700 22px/1 "Gotica", serif; text-align: center; box-shadow: 4px 4px 0 #f2ede4; }
 
-/* 2 · EL CAPO — crema y granate, serif, arco */
-.w2 { --f: #f1e9dc; --t: #2a1d14; --tt: #8a7560; --a: #7d1f16; --baja: -270px; font-family: Georgia, "Times New Roman", serif; }
-.w2-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 6px 14px 12px; font: 600 8px/1 var(--letra); letter-spacing: .2em; color: var(--tt); }
-.w2-nav span:last-child { text-align: right; }
-.w2-logo { text-align: center; font: italic 400 25px/1 Georgia, serif; color: var(--a); letter-spacing: -.02em; }
-.w2-logo small { display: block; margin-top: 3px; font: 600 6.5px/1 var(--letra); font-style: normal; letter-spacing: .35em; color: var(--tt); }
-.w2-arco { position: relative; height: 250px; margin: 0 26px; border-radius: 999px 999px 6px 6px; overflow: hidden; border: 5px solid #fff; box-shadow: 0 0 0 1px #d8cbb6; }
-.w2-arco img { filter: sepia(.45) contrast(1.05) brightness(.92); }
-.w2-est { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 5px 10px; border-radius: 999px; background: var(--f); color: var(--a); font: 600 7.5px/1 var(--letra); letter-spacing: .25em; white-space: nowrap; }
-.w2 h3 { margin: 16px 18px 4px; font: italic 400 29px/1.02 Georgia, serif; text-align: center; letter-spacing: -.02em; }
-.w2-sub { text-align: center; font: 600 7.5px/1 var(--letra); letter-spacing: .28em; color: var(--tt); text-transform: uppercase; }
-.w2-carta { margin: 16px 18px 0; padding: 12px 14px; border: 1px solid #d8cbb6; outline: 1px solid #d8cbb6; outline-offset: 3px; }
-.w2-carta li { display: flex; align-items: baseline; gap: 6px; padding: 5px 0; font-size: 13px; }
-.w2-carta li::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted #b9a68c; }
-.w2-carta li b { order: 2; font-weight: 400; color: var(--a); }
-.w2-btn { margin: 16px 18px 0; padding: 13px; background: var(--a); color: #f7efe3; font: 600 10px/1 var(--letra); letter-spacing: .25em; text-align: center; text-transform: uppercase; }
+/* 2 · VRTX — deportivo futurista, cromado y tornasol */
+.w2 { --f: #111315; --t: #e9ecef; --tt: #6f777f; --iris: linear-gradient(100deg, #7b5cff, #00d2ff 30%, #7dffb2 50%, #ffd23f 70%, #ff4fa3); background: radial-gradient(120% 60% at 50% 0%, #2a2f35, #111315 60%); }
+.w2 .mw-barra { background: #1d2125; }
+.cromo { background: linear-gradient(180deg, #ffffff 0%, #c9ced4 38%, #5d646c 50%, #e7eaee 62%, #9aa1a9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.w2-nav { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; }
+.w2-logo { font: 400 19px/1 "Michroma", sans-serif; letter-spacing: .14em; transform: skewX(-12deg); }
+.w2-nav b { padding: 6px 9px; border: 1px solid #4a5058; border-radius: 3px; font: 400 7px/1 "Michroma", sans-serif; letter-spacing: .12em; color: var(--t); }
+.w2-codigo { display: flex; justify-content: space-between; padding: 0 14px 8px; font: 400 6.5px/1 "Michroma", sans-serif; letter-spacing: .2em; color: var(--tt); }
+.w2-foto { position: relative; height: 250px; margin: 0 10px; border-radius: 18px 4px 18px 4px; overflow: hidden; }
+.w2-foto img { filter: grayscale(1) contrast(1.25) brightness(.9); }
+.w2-visor { position: absolute; left: -10%; right: -10%; top: 33%; height: 34px; background: var(--iris); mix-blend-mode: color; opacity: .9; transform: skewY(-8deg); }
+.w2-visor + .w2-visor { top: calc(33% + 34px); height: 3px; mix-blend-mode: screen; opacity: .8; }
+.w2-tag { position: absolute; right: 10px; bottom: 10px; padding: 5px 8px; background: rgba(17,19,21,.7); border: 1px solid #4a5058; font: 400 7px/1 "Michroma", sans-serif; letter-spacing: .16em; color: var(--t); backdrop-filter: blur(4px); }
+.w2 h3 { padding: 14px 14px 0; font: 400 30px/.95 "Michroma", sans-serif; letter-spacing: -.02em; transform: skewX(-10deg); }
+.w2-raya { height: 3px; margin: 10px 14px 4px; background: var(--iris); border-radius: 3px; }
+.w2-specs { margin: 6px 14px 0; }
+.w2-specs li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #262b30; font: 400 8.5px/1 "Michroma", sans-serif; letter-spacing: .08em; color: var(--t); }
+.w2-specs li i { font-style: normal; color: var(--tt); font-size: 7px; }
+.w2-specs li b { font: 700 10px/1 var(--letra); letter-spacing: .04em; }
+.w2-btn { position: relative; margin: 16px 14px 0; padding: 13px; border-radius: 4px; background: #e9ecef; color: #111315; font: 400 10px/1 "Michroma", sans-serif; letter-spacing: .2em; text-align: center; transform: skewX(-10deg); box-shadow: 0 0 0 2px #111315, 0 0 0 3.5px #7b5cff, 0 8px 22px rgba(0,210,255,.25); }
 
-/* 3 · DRIP — urbano, verde ácido, rejilla de cortes */
-.w3 { --f: #121212; --t: #f4f4f4; --tt: #7c7c7c; --a: #c8ff2e; --baja: -330px; }
-.w3-nav { display: flex; justify-content: space-between; align-items: center; padding: 6px 14px 8px; }
-.w3-logo { font: italic 900 22px/1 var(--letra); font-stretch: 125%; letter-spacing: -.06em; }
-.w3-logo span { color: var(--a); }
-.w3-nav b { padding: 6px 10px; border-radius: 999px; background: var(--a); color: #121212; font: 900 9px/1 var(--letra); letter-spacing: .06em; }
-.w3 h3 { position: relative; padding: 6px 14px 10px; font: 900 44px/.84 var(--letra); font-stretch: 62%; text-transform: uppercase; }
-.w3 h3 > span:not(.w3-pegatina) { -webkit-text-stroke: 1.2px var(--t); color: transparent; }
-.w3-pegatina { position: absolute; right: 14px; top: 10px; padding: 7px 9px; border-radius: 8px; background: #fff; color: #121212; font: 800 10px/1.1 var(--letra); text-align: center; transform: rotate(8deg); box-shadow: 3px 3px 0 var(--a); }
-.w3-pegatina em { display: block; font-style: normal; color: #f5b301; font-size: 9px; letter-spacing: .05em; }
-.w3-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 0 8px; }
-.w3-grid figure { position: relative; margin: 0; height: 128px; border-radius: 12px; overflow: hidden; }
-.w3-grid figcaption { position: absolute; left: 6px; bottom: 6px; padding: 4px 7px; border-radius: 999px; background: rgba(18,18,18,.75); font: 800 8.5px/1 var(--letra); letter-spacing: .04em; text-transform: uppercase; }
-.w3-grid img { filter: grayscale(.2) contrast(1.1); }
-.w3 .mw-tira { margin: 12px 0 0; padding: 9px 0; border-block: 1px solid #2b2b2b; font: 900 16px/1 var(--letra); font-stretch: 62%; letter-spacing: .02em; text-transform: uppercase; }
-.w3 .mw-tira i { font-style: normal; color: var(--a); }
-.w3-btn { margin: 12px 14px 0; padding: 14px; border-radius: 999px; background: var(--a); color: #121212; font: 900 13px/1 var(--letra); text-align: center; text-transform: uppercase; letter-spacing: .04em; }
+/* 3 · MAISON — lujo silencioso, crema y negro, serif fina */
+.w3 { --f: #f4f0e8; --t: #161514; --tt: #8b857b; }
+.w3-nav { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px 12px; font: 500 7.5px/1 var(--letra); letter-spacing: .3em; color: var(--tt); }
+.w3-logo { padding: 0 16px; font: italic 300 40px/.9 "Cormorant", Georgia, serif; letter-spacing: -.02em; }
+.w3-logo small { display: block; margin-top: 6px; font: 500 7px/1 var(--letra); font-style: normal; letter-spacing: .5em; color: var(--tt); }
+.w3-foto { position: relative; height: 270px; margin: 16px 0 0 34px; }
+.w3-foto img { filter: grayscale(.25) sepia(.15) contrast(.98) brightness(1.03); }
+.w3-num { position: absolute; left: -26px; bottom: 0; writing-mode: vertical-rl; transform: rotate(180deg); font: 500 7px/1 var(--letra); letter-spacing: .4em; color: var(--tt); }
+.w3 h3 { padding: 18px 16px 0; font: 300 31px/1 "Cormorant", Georgia, serif; letter-spacing: -.02em; }
+.w3 h3 em { font-style: italic; }
+.w3-serv { margin: 16px 16px 0; border-top: 1px solid #d9d2c5; }
+.w3-serv li { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #d9d2c5; font: 300 16px/1 "Cormorant", Georgia, serif; }
+.w3-serv li b { font-weight: 300; font-style: italic; }
+.w3-btn { margin: 18px 16px 0; padding: 14px; border: 1px solid #161514; font: 500 8.5px/1 var(--letra); letter-spacing: .45em; text-align: center; }
 
 /* Glitch al cambiar de web */
 .black-pantalla.is-glitch { animation: black-glitch .34s steps(1) both; }
@@ -151,6 +153,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .black-ante::before { animation: none; }
-  .mw { transition: none; } .mw-baja, .mw-tira span, .w1-sello { animation: none !important; }
+  .mw { transition: none; } .mw-baja, .mw-tira span { animation: none !important; }
   .black-pantalla.is-glitch { animation: none; }
 }
