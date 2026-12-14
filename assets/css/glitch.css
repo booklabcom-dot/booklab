@@ -61,6 +61,8 @@
 .foto-pie b { font-size: 1.1rem; letter-spacing: -.02em; }
 .foto-pie b::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; background: var(--amarillo); vertical-align: middle; }
 .foto-pie span { font-size: .8rem; color: #bdbdbd; }
+.foto-pie b a { color: inherit; text-decoration: none; }
+.foto-pie b a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .foto-texto { margin: 0 0 16px; color: #444; line-height: 1.5; max-width: 60ch; }
 
 /* Glitch de vez en cuando: copias de la foto cortadas en franjas */
